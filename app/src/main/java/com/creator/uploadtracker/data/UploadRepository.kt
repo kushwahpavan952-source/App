@@ -77,7 +77,7 @@ class UploadRepository(
                 }
             } else {
                 scheduler.cancelRemindersForLog(existingTodayLog.id, parseReminderMinutes(saved.reminderMinutes))
-                dao.updateLogScheduledTime(existingTodayLog.id, saved.scheduleTime)
+                dao.updateLogScheduledTime(existingTodayLog.id, saved.scheduleTime, System.currentTimeMillis())
                 if (existingTodayLog.status == UploadStatus.PENDING) {
                     scheduler.scheduleRemindersForLog(existingTodayLog.copy(scheduledTime = saved.scheduleTime), saved)
                 }
@@ -102,7 +102,7 @@ class UploadRepository(
     suspend fun updateLogStatus(logId: Long, newStatus: String) {
         val log = dao.getLogById(logId) ?: return
         val channel = dao.getChannelById(log.channelId)
-        dao.updateLogStatus(logId, newStatus)
+        dao.updateLogStatus(logId, newStatus, System.currentTimeMillis())
 
         if (channel != null) {
             val offsets = parseReminderMinutes(channel.reminderMinutes)
@@ -121,7 +121,7 @@ class UploadRepository(
         tags: String,
         videoUrl: String
     ) {
-        dao.updateLogDetails(logId, title.trim(), description.trim(), tags.trim(), videoUrl.trim())
+        dao.updateLogDetails(logId, title.trim(), description.trim(), tags.trim(), videoUrl.trim(), System.currentTimeMillis())
     }
 
     suspend fun exportBackupJson(): String {

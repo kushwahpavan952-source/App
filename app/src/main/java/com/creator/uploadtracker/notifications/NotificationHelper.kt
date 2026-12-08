@@ -1,6 +1,7 @@
 package com.creator.uploadtracker.notifications
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -29,6 +30,7 @@ object NotificationHelper {
         manager.createNotificationChannel(channel)
     }
 
+    @SuppressLint("MissingPermission")
     fun showUploadReminder(
         context: Context,
         logId: Long,

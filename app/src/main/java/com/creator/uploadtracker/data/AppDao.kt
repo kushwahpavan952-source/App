@@ -57,10 +57,10 @@ interface AppDao {
     suspend fun upsertLog(log: UploadLogEntity): Long
 
     @Query("UPDATE upload_logs SET status = :status, updatedAt = :updatedAt WHERE id = :logId")
-    suspend fun updateLogStatus(logId: Long, status: String, updatedAt: Long = System.currentTimeMillis())
+    suspend fun updateLogStatus(logId: Long, status: String, updatedAt: Long)
 
     @Query("UPDATE upload_logs SET scheduledTime = :scheduledTime, updatedAt = :updatedAt WHERE id = :logId")
-    suspend fun updateLogScheduledTime(logId: Long, scheduledTime: String, updatedAt: Long = System.currentTimeMillis())
+    suspend fun updateLogScheduledTime(logId: Long, scheduledTime: String, updatedAt: Long)
 
     @Query(
         "UPDATE upload_logs SET videoTitle = :title, description = :description, tags = :tags, videoUrl = :videoUrl, updatedAt = :updatedAt WHERE id = :logId"
@@ -71,6 +71,6 @@ interface AppDao {
         description: String,
         tags: String,
         videoUrl: String,
-        updatedAt: Long = System.currentTimeMillis()
+        updatedAt: Long
     )
 }

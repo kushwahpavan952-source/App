@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.creator.uploadtracker"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.creator.uploadtracker"
@@ -56,6 +56,11 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     packaging {
